@@ -1,0 +1,13 @@
+name: flutter_esp32_ctrl
+description: Simple Flutter app to control ESP32 via backend
+publish_to: 'none'
+version: 0.0.1
+environment:
+  sdk: ">=2.18.0 <3.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.5.0
+
+flutter:
+  uses-material-design: true

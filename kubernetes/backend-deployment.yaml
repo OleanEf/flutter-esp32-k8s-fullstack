@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esp-backend
+  namespace: iot-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: esp-backend
+  template:
+    metadata:
+      labels:
+        app: esp-backend
+    spec:
+      containers:
+        - name: esp-backend
+          image: YOUR_REGISTRY/esp-backend:latest
+          env:
+            - name: MQTT_HOST
+              value: "mosquitto"
+            - name: MQTT_PORT
+              value: "1883"
+          ports:
+            - containerPort: 8000
